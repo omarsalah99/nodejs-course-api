@@ -21,7 +21,7 @@ app.use('/uploads', express.static(
 // Health Check
 app.get('/', (req, res) => {
     res.status(200).json({
-        status: 'success',
+        status: httpStatusText.SUCCESS,
         message: 'Node.js Course API is running'
     });
 });
@@ -45,7 +45,7 @@ app.use((err, req, res, next) => {
     }
 
     res.status(err.statusCode || 500).json({
-        status: 'error',
+        status: httpStatusText.ERROR,
         message: err.message || 'Internal Server Error'
     });
 });
